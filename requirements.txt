@@ -1,0 +1,43 @@
+# AI 图集图像精简项目依赖
+# 
+# 安装说明:
+# 1. 先安装 CUDA 版 PyTorch（重要！不要直接 pip install torch）
+#    pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#
+# 2. 安装 pillow-simd 加速图片解码（可选但推荐）
+#    pip uninstall pillow -y
+#    pip install pillow-simd
+#
+# 3. 然后安装其他依赖
+#    pip install -r requirements.txt
+
+# ==================== PyTorch (CUDA) ====================
+# 需要手动安装，不要通过 requirements.txt 安装
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch>=2.0.0
+torchvision>=0.15.0
+
+# ==================== Hugging Face ====================
+transformers>=4.30.0
+huggingface_hub>=0.16.0
+safetensors>=0.3.0
+
+# ==================== 图像处理 ====================
+# OpenCV 用于加速图片解码（比 Pillow 快 2-3x）
+opencv-python>=4.5.0
+# Pillow 仍然需要，用于图片格式转换
+Pillow>=9.0.0
+
+# ==================== 数值计算 ====================
+numpy>=1.21.0
+
+# ==================== 机器学习 ====================
+scikit-learn>=1.0.0
+
+# ==================== 算法升级 (Step 2 动态叙事流) ====================
+ruptures>=1.1.7     # 变化点检测 (Change Point Detection)
+kneed>=0.8.0        # 拐点检测 (Elbow Method)
+
+# ==================== 工具 ====================
+tqdm>=4.60.0

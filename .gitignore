@@ -1,0 +1,69 @@
+# 敏感配置文件
+.env
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 日志文件
+logs/
+*.log
+
+# 临时文件
+*.tmp
+*.bak
+
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 项目特定
+# cf_upload上传失败记录
+cf_upload/failed_uploads.txt
+cf_upload/retry_failed_uploads.txt
+cf_upload/interrupted_uploads.txt
+cf_upload/error_uploads.txt
+
+# 数据和处理目录
+input/
+output/
+1_selected/
+structure_output/
+test_data/
+agent/
+tools/cf_upload/logs/
+
+# 数据文件
+*.jsonl
+*.csv
+*.npz
+*.npy
+*.pth
+*.pt
+*.h5
+*.hdf5
+*.html
+
+# 图像文件（如果大量）
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.bmp
+
