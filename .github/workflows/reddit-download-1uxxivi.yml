@@ -1,42 +1,11 @@
-name: Reddit video download 1uxxivi
+name: Temporary workflow retired
 
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
-  download:
+  retired:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download Reddit HLS media with audio
-        shell: bash
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          mkdir -p package
-          HLS_URL='https://v.redd.it/7sr1zevc5kdh1/HLSPlaylist.m3u8?a=1786894574%2CNzNmNWZkNjI4NDhjMDBhZjMyMTExYmUzY2UzNTNiNGQ5MDU3NDhlMzg2YWYyY2QxYzlmYWU2NTU4YTlkNzEzMQ%3D%3D&v=1&f=sd'
-          ffmpeg -hide_banner -loglevel warning -y \
-            -headers 'User-Agent: Mozilla/5.0' \
-            -i "$HLS_URL" \
-            -map 0:v:0 -map 0:a:0 \
-            -c copy \
-            package/reddit_1uxxivi_portable_ac_europe.mp4
-          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height -of json \
-            package/reddit_1uxxivi_portable_ac_europe.mp4 > package/media_info.json
-          grep -q '"codec_type": "video"' package/media_info.json
-          grep -q '"codec_type": "audio"' package/media_info.json
-          cat > package/source.txt <<'EOF'
-          Reddit post: https://www.reddit.com/r/Business_in_China/comments/1uxxivi/do_portable_ac_units_sell_well_in_europe/
-          Download method: Reddit signed HLS stream, audio and video remuxed to MP4
-          EOF
-          sha256sum package/reddit_1uxxivi_portable_ac_europe.mp4 > package/SHA256SUMS.txt
-          du -h package/reddit_1uxxivi_portable_ac_europe.mp4
-      - name: Upload package
-        uses: actions/upload-artifact@v4
-        with:
-          name: reddit-1uxxivi-video-package-with-audio
-          path: package/
-          if-no-files-found: error
-          retention-days: 1
+      - run: echo retired
