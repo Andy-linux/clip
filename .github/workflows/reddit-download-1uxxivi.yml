@@ -1,0 +1,34 @@
+name: Reddit video download 1uxxivi
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Reddit media
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p package
+          curl -L --fail --retry 5 --retry-delay 2 \
+            -A 'Mozilla/5.0' \
+            'https://v.redd.it/7sr1zevc5kdh1/CMAF_720.mp4?source=fallback' \
+            -o package/reddit_1uxxivi_portable_ac_europe.mp4
+          cat > package/source.txt <<'EOF'
+          Reddit post: https://www.reddit.com/r/Business_in_China/comments/1uxxivi/do_portable_ac_units_sell_well_in_europe/
+          Media source: https://v.redd.it/7sr1zevc5kdh1/CMAF_720.mp4?source=fallback
+          EOF
+          sha256sum package/reddit_1uxxivi_portable_ac_europe.mp4 > package/SHA256SUMS.txt
+          file package/reddit_1uxxivi_portable_ac_europe.mp4
+          du -h package/reddit_1uxxivi_portable_ac_europe.mp4
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: reddit-1uxxivi-video-package
+          path: package/
+          if-no-files-found: error
+          retention-days: 1
