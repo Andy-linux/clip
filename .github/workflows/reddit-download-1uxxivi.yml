@@ -13,6 +13,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
           mkdir -p package
           HLS_URL='https://v.redd.it/7sr1zevc5kdh1/HLSPlaylist.m3u8?a=1786894574%2CNzNmNWZkNjI4NDhjMDBhZjMyMTExYmUzY2UzNTNiNGQ5MDU3NDhlMzg2YWYyY2QxYzlmYWU2NTU4YTlkNzEzMQ%3D%3D&v=1&f=sd'
           ffmpeg -hide_banner -loglevel warning -y \
