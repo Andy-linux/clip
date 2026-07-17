@@ -9,26 +9,32 @@ jobs:
   download:
     runs-on: ubuntu-latest
     steps:
-      - name: Download Reddit media
+      - name: Download Reddit media with audio
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p package
-          curl -L --fail --retry 5 --retry-delay 2 \
-            -A 'Mozilla/5.0' \
-            'https://v.redd.it/7sr1zevc5kdh1/CMAF_720.mp4?source=fallback' \
-            -o package/reddit_1uxxivi_portable_ac_europe.mp4
+          python -m pip install --disable-pip-version-check -q yt-dlp
+          yt-dlp \
+            --no-playlist \
+            --merge-output-format mp4 \
+            -f 'bestvideo+bestaudio/best' \
+            -o 'package/reddit_1uxxivi_portable_ac_europe.%(ext)s' \
+            'https://www.reddit.com/r/Business_in_China/comments/1uxxivi/do_portable_ac_units_sell_well_in_europe/'
+          test -f package/reddit_1uxxivi_portable_ac_europe.mp4
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height -of json \
+            package/reddit_1uxxivi_portable_ac_europe.mp4 > package/media_info.json
+          grep -q '"codec_type": "audio"' package/media_info.json
           cat > package/source.txt <<'EOF'
           Reddit post: https://www.reddit.com/r/Business_in_China/comments/1uxxivi/do_portable_ac_units_sell_well_in_europe/
-          Media source: https://v.redd.it/7sr1zevc5kdh1/CMAF_720.mp4?source=fallback
+          Download method: yt-dlp best video + best audio, merged to MP4
           EOF
           sha256sum package/reddit_1uxxivi_portable_ac_europe.mp4 > package/SHA256SUMS.txt
-          file package/reddit_1uxxivi_portable_ac_europe.mp4
           du -h package/reddit_1uxxivi_portable_ac_europe.mp4
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
-          name: reddit-1uxxivi-video-package
+          name: reddit-1uxxivi-video-package-with-audio
           path: package/
           if-no-files-found: error
           retention-days: 1
